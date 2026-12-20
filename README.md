@@ -1,24 +1,22 @@
 # Student Performance Analyzer
 
-## Project Overview
-Student Performance Analyzer is a Python-based application designed to manage student records and analyze their academic performance.
-
-The application stores student details and marks in a CSV file, calculates academic results, generates performance reports, and visualizes student performance using charts.
+## Overview
+Student Performance Analyzer is a Python-based application that helps manage student academic records. It stores student details and marks in a CSV file and generates reports to analyze student performance.
 
 ## Features
-- Add student records with input validation
-- Display all student records
-- Search students using roll number
-- Update student marks
-- Prevent duplicate roll numbers
-- Validate marks between 0 and 100
-- Generate individual student performance reports
-- Display subject-wise marks
-- Export individual reports to CSV
-- Generate class summary reports
-- Calculate subject-wise average marks
-- Identify the highest performer
-- Generate student performance charts
+- Add student records with name, roll number, and marks for five subjects.
+- Display all student records.
+- Search students by roll number.
+- Update student marks.
+- Calculate total, average, percentage, highest mark, and lowest mark.
+- Generate individual student performance reports.
+- Generate overall class summary reports.
+- Calculate subject-wise average marks using Pandas.
+- Identify the highest-performing student.
+- Identify students who need improvement.
+- Generate performance charts using Matplotlib.
+- Validate inputs and handle errors.
+- Prevent duplicate roll numbers.
 
 ## Subjects
 - Tamil
@@ -29,7 +27,8 @@ The application stores student details and marks in a CSV file, calculates acade
 
 ## Technologies Used
 - Python
-- CSV File Handling
+- CSV
+- Pandas
 - Matplotlib
 
 ## Project Structure
@@ -42,51 +41,43 @@ Student Performance Analyzer/
 ├── calculations.py
 ├── reports.py
 ├── charts.py
+├── requirements.txt
+├── README.md
 │
 ├── data/
 │   └── students.csv
 │
-├── output/
-│   └── student_report.csv
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
+└── output/
+    ├── student_report.csv
+    └── performance_chart.png
 ```
 
-## Installation and Setup
+## Installation and Execution
 
 ### 1. Install Python
-Install Python 3.x on your system.
+Install Python 3 from the official Python website.
 
-### 2. Clone the Repository
-```bash
-git clone <your-github-repository-url>
-```
+### 2. Install Required Libraries
+Run the following command in the terminal:
 
-### 3. Navigate to the Project Folder
-```bash
-cd Student-Performance-Analyzer
-```
-
-### 4. Install Required Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Run the Application
+### 3. Run the Application
+Navigate to the project directory and execute:
+
 ```bash
 python main.py
 ```
 
 ## Learning Outcomes
 - Python functions and modules
-- CSV file handling
-- Exception handling
-- Input validation
-- Data analysis
-- Data visualization
-- Modular programming
+- File handling using CSV
+- Input validation and exception handling
+- Data analysis using Pandas
+- Data visualization using Matplotlib
+- Generating reports from student records
 
 ## Author
 Sanjay S

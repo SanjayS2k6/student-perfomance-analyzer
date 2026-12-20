@@ -9,7 +9,8 @@ from reports import (
     generate_report_by_roll_number,
     generate_class_summary,
     generate_subject_summary,
-    generate_highest_performer
+    generate_highest_performer,
+    generate_improvement_report
 )
 from charts import generate_perfomance_chart
 def display_menu():
@@ -23,12 +24,12 @@ def display_menu():
     print("7. Subject-wise Average Report")
     print("8. Highest Performer Report")
     print("9. Generate Performance Chart")
-    print("10. Exit")
+    print("10. Students Who Need Improvement")
+    print("11. Exit")
 def main():
     while True:
         display_menu()
         choice = input("Enter your Choice: ")
-        print("Selected choice:",choice)
         if choice == "1":
             student = get_student_data()
             save_student(student)
@@ -40,7 +41,7 @@ def main():
             update_student()
         elif choice == "5":
             generate_report_by_roll_number()
-        elif choice == "6":      
+        elif choice == "6":
             generate_class_summary()
         elif choice == "7":
             generate_subject_summary()
@@ -49,9 +50,12 @@ def main():
         elif choice == "9":
             generate_perfomance_chart()
         elif choice == "10":
+            generate_improvement_report()
+        elif choice == "11":
             print("Thank you for using Student Performance Analyzer!")
             break
         else:
-            print("Invalid choice! Enter a number between 1 and 10")
+            print("Invalid choice! Enter a number between 1 and 11")
+
 if __name__ == "__main__":
     main()

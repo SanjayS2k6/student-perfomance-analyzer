@@ -1,4 +1,5 @@
 import csv
+import pandas as pd
 from calculations import calculate_perfomance, check_result, calculate_grade
 def generate_student_report(student):
     performance = calculate_perfomance(student)
@@ -100,29 +101,25 @@ def generate_class_summary():
         )
     except FileNotFoundError:
         print("Student file not found")
+
 def generate_subject_summary():
     file_path = "data/students.csv"
     subjects = ["Tamil", "English", "Maths", "Science", "Social"]
     try:
-        with open(file_path, "r") as file:
-            reader = csv.reader(file)
-            rows = list(reader)
-        if len(rows) <= 1:
+        df = pd.read_csv(file_path)
+        if df.empty:
             print("No student records found")
             return
-        students = rows[1:]
-        subject_totals = [0, 0, 0, 0, 0]
-        total_students = len(students)
-        for row in students:
-            marks = [int(mark) for mark in row[2:7]]
-            for i in range(5):
-                subject_totals[i] += marks[i]
+        marks_data = df.iloc[:, 2:7]
+        marks_data = marks_data.apply(pd.to_numeric, errors="coerce")
         print("\nSubject Wise Average Report")
         for i in range(5):
-            average = subject_totals[i] / total_students
+            average = marks_data.iloc[:, i].mean()
             print(subjects[i], "Average:", round(average, 2))
     except FileNotFoundError:
         print("Student file not found")
+    except pd.errors.EmptyDataError:
+        print("Student file is empty")
 def generate_highest_performer():
     file_path = "data/students.csv"
     try:
@@ -150,6 +147,32 @@ def generate_highest_performer():
     except FileNotFoundError:
         print("Student file not found")
 
+def generate_improvement_report():
+    file_path = "data/students.csv"
+    subjects = ["Tamil", "English", "Maths", "Science", "Social"]
+    try:
+        df = pd.read_csv(file_path)
+        if df.empty:
+            print("No student records found")
+            return
+        print("\nStudents Who Need Improvement")
+        found = False
+        for _, row in df.iterrows():
+            marks = [int(mark) for mark in row.iloc[2:7]]
+            if any(mark < 35 for mark in marks):
+                found = True
+                print("\nName:", row.iloc[0])
+                print("Roll Number:", row.iloc[1])
+                for i in range(5):
+                    if marks[i] < 35:
+                        print(subjects[i], "Mark:", marks[i])
+        if not found:
+            print("No students need improvement")
+    except FileNotFoundError:
+        print("Student file not found")
+    except pd.errors.EmptyDataError:
+        print("Student file is empty")
+
 if __name__ == "__main__":
     from student import get_student_data
     from data_manager import save_student
@@ -159,3 +182,4 @@ if __name__ == "__main__":
     generate_class_summary()
     generate_subject_summary()
     generate_highest_performer()
+    generate_improvement_report()
